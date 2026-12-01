@@ -34,3 +34,15 @@ fn part_2(input: &[u64]) -> u64 {
 
     by_count[0].1 * by_count[1].1 * by_count[2].1
 }
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[test]
+    fn input() {
+        let input: Vec<u64> = INPUT.lines().map(|l| l.trim().parse().unwrap()).collect();
+        assert_eq!(part_1(&input), 225441216);
+        assert_eq!(part_2(&input), 62025920);
+    }
+}
