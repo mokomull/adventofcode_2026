@@ -22,21 +22,31 @@ fn main() {
     dbg!(part_2(&input));
 }
 
-fn part_1(input: &[u8]) -> u64 {
-    let mut pos = 0;
+#[derive(Default)]
+struct Robot(u64);
 
-    for &i in input {
-        let i = i as u64;
+impl Robot {
+    fn go_to_next(&mut self, target_color: u64) {
+        let color = self.0 % 6;
 
-        let color = pos % 6;
-        if color < i {
-            pos += i - color;
-        } else {
-            pos += 6 - color + i;
+        // go to the target color in the current run of "roygbv"
+        self.0 += target_color - color;
+
+        // and if we had already been on or past that color, then move forward to the next run
+        if color >= target_color {
+            self.0 += 6;
         }
     }
+}
 
-    pos
+fn part_1(input: &[u8]) -> u64 {
+    let mut robot = Robot::default();
+
+    for &i in input {
+        robot.go_to_next(i as u64);
+    }
+
+    robot.0
 }
 
 fn part_2(input: &[u8]) -> u64 {
@@ -46,16 +56,18 @@ fn part_2(input: &[u8]) -> u64 {
         *counts.entry(i).or_default() += 1;
     }
 
-    let mut pos = 0;
+    let mut robot = Robot::default();
 
     while !counts.is_empty() {
-        let this_color = pos % 6;
+        let this_color = robot.0 % 6;
 
+        // going to the same color is always going to be the furthes
         let mut try_color = this_color;
 
         loop {
             let Some(count) = counts.remove(&(try_color as u8)) else {
-                // try the color one-step-less-far
+                // but if we've used all the instructions pointing us to the furthest-away color,
+                // then try the color one-step-less-far
                 if try_color == 0 {
                     try_color += 5;
                 } else {
@@ -69,11 +81,7 @@ fn part_2(input: &[u8]) -> u64 {
                 continue;
             };
 
-            if this_color < try_color {
-                pos += try_color - this_color;
-            } else {
-                pos += 6 - this_color + try_color;
-            }
+            robot.go_to_next(try_color);
 
             if count > 1 {
                 counts.insert(try_color as u8, count - 1);
@@ -83,7 +91,7 @@ fn part_2(input: &[u8]) -> u64 {
         }
     }
 
-    pos
+    robot.0
 }
 
 #[cfg(test)]
