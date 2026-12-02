@@ -24,3 +24,13 @@ fn part_1(input: &[u8]) -> u64 {
 
     pos
 }
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[test]
+    fn examples() {
+        assert_eq!(part_1(&[0, 1, 2, 3, 4, 5]), 11);
+    }
+}
