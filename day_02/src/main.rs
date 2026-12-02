@@ -71,7 +71,7 @@ fn part_2(input: &[u8]) -> u64 {
                 pos += 6 - this_color + try_color;
             }
 
-            if count > 0 {
+            if count > 1 {
                 counts.insert(try_color as u8, count - 1);
             }
 
