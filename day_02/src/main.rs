@@ -2,8 +2,8 @@ use std::collections::HashMap;
 
 static INPUT: &str = include_str!("input.txt");
 
-fn main() {
-    let input: Vec<u8> = INPUT
+fn parse(input: &str) -> Vec<u8> {
+    input
         .trim()
         .bytes()
         .map(|b| {
@@ -12,7 +12,11 @@ fn main() {
                 .position(|&x| x == b)
                 .expect("you can only type characters in [roygbv]") as u8
         })
-        .collect();
+        .collect()
+}
+
+fn main() {
+    let input = parse(INPUT);
 
     dbg!(part_1(&input));
     dbg!(part_2(&input));
@@ -91,5 +95,12 @@ mod test {
         assert_eq!(part_1(&[0, 1, 2, 3, 4, 5]), 11);
 
         assert_eq!(part_2(&[0, 5, 5, 5, 4, 3]), 33);
+    }
+
+    #[test]
+    fn input() {
+        let input = parse(INPUT);
+        assert_eq!(part_1(&input), 3716);
+        assert_eq!(part_2(&input), 6217);
     }
 }
