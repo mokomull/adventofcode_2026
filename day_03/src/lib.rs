@@ -247,4 +247,11 @@ mod test {
             assert_eq!(part_2(&map), 196);
         }
     }
+
+    #[test]
+    fn input() {
+        let map = parse(INPUT);
+        assert_eq!(part_1(&map), 322);
+        assert_eq!(part_2(&map), 1281);
+    }
 }
