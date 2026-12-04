@@ -7,9 +7,11 @@ pub fn parse(input: &str) -> BTreeSet<(usize, usize)> {
         .lines()
         .enumerate()
         .flat_map(|(i, line)| {
-            line.bytes()
-                .enumerate()
-                .filter_map(move |(j, c)| if c == b'#' { Some((i, j)) } else { None })
+            line.bytes().enumerate().filter_map(
+                move |(j, c)| {
+                    if c == b'#' { Some((i, j)) } else { None }
+                },
+            )
         })
         .collect()
 }
