@@ -22,7 +22,7 @@ pub fn part_1(map: &BTreeSet<(usize, usize)>) -> u64 {
     map.iter()
         .map(|&(i, j)| {
             let mut count = 0;
-            for side_length in 1..(size - std::cmp::max(i, j)) {
+            for side_length in 1..=(size - std::cmp::max(i, j)) {
                 if [
                     (i + side_length, j),
                     (i, j + side_length),
