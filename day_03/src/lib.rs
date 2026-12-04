@@ -45,7 +45,7 @@ pub fn part_2(map: &BTreeSet<(usize, usize)>) -> u64 {
     map.iter()
         .map(|&(i, j)| {
             let mut count = 0;
-            for other_i in i..=size {
+            for other_i in (i + 1)..=size {
                 for other_j in 0..=j {
                     // the "second" corner is *always* directly below or to the left of (i,j) so we
                     // don't double-count squares
