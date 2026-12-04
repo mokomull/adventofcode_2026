@@ -19,12 +19,12 @@ pub fn parse(input: &str) -> BTreeSet<(usize, usize)> {
 pub fn part_1(map: &BTreeSet<(usize, usize)>) -> u64 {
     map.iter()
         .flat_map(|&(i, j)| {
-            map.iter()
+            map.range((i + 1, 0)..)
                 .copied()
                 .filter(move |&(other_i, other_j)| -> bool {
                     // the "second" corner is *always* directly below (i,j) so we don't double-count
                     // squares, and do not tolerate rotation.
-                    if other_i <= i || other_j != j {
+                    if other_j != j {
                         return false;
                     }
 
@@ -37,12 +37,12 @@ pub fn part_1(map: &BTreeSet<(usize, usize)>) -> u64 {
 pub fn part_2(map: &BTreeSet<(usize, usize)>) -> u64 {
     map.iter()
         .flat_map(|&(i, j)| {
-            map.iter()
+            map.range((i + 1, 0)..)
                 .copied()
                 .filter(move |&(other_i, other_j)| -> bool {
                     // the "second" corner is *always* directly below or to the left of (i,j) so we
                     // don't double-count squares
-                    if other_i <= i || other_j > j {
+                    if other_j > j {
                         return false;
                     }
 
