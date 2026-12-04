@@ -4,7 +4,9 @@ pub static INPUT: &str = include_str!("input.txt");
 
 fn shortest_instruction(barcode: &str) -> u64 {
     'mismatch: for length in 1..barcode.len() {
+        dbg!(length);
         for i in 0..length {
+            dbg!(i);
             let mut color: Option<NonZeroU8> = None;
 
             for c in barcode.bytes().skip(i).step_by(length) {
@@ -13,6 +15,11 @@ fn shortest_instruction(barcode: &str) -> u64 {
                 match color {
                     _ if u8::from(c) == b'?' => (), // anything matches against a ?
                     Some(already_chosen) if already_chosen != c => {
+                        eprintln!(
+                            "{} mismatches with {}",
+                            std::ascii::escape_default(u8::from(already_chosen)),
+                            std::ascii::escape_default(u8::from(c)),
+                        );
                         continue 'mismatch;
                     }
                     Some(_) => (), // matches existing choice for color in the ith position
@@ -27,6 +34,7 @@ fn shortest_instruction(barcode: &str) -> u64 {
         return length as u64;
     }
 
+    dbg!(barcode);
     unreachable!()
 }
 
@@ -45,5 +53,10 @@ mod test {
         assert_eq!(shortest_instruction("o??v???y"), 5);
         assert_eq!(shortest_instruction("??bg?v??"), 4);
         assert_eq!(shortest_instruction("??b?????"), 1);
+    }
+
+    #[test]
+    fn failure() {
+        assert_eq!(shortest_instruction("gyg?r??o"), 8);
     }
 }
