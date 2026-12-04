@@ -3,7 +3,7 @@ use std::num::NonZeroU8;
 pub static INPUT: &str = include_str!("input.txt");
 
 fn shortest_instruction(barcode: &str) -> u64 {
-    'mismatch: for length in 1..barcode.len() {
+    'mismatch: for length in 1..=barcode.len() {
         dbg!(length);
         for i in 0..length {
             dbg!(i);
