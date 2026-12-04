@@ -1,7 +1,33 @@
+use std::num::NonZeroU8;
+
 static INPUT: &str = include_str!("input.txt");
 
 fn shortest_instruction(barcode: &str) -> u64 {
-    0
+    'mismatch: for length in 1..barcode.len() {
+        for i in 0..length {
+            let mut color: Option<NonZeroU8> = None;
+
+            for c in barcode.bytes().skip(i).step_by(length) {
+                let c = NonZeroU8::try_from(c).expect("null byte observed");
+
+                match color {
+                    _ if u8::from(c) == b'?' => (), // anything matches against a ?
+                    Some(already_chosen) if already_chosen != c => {
+                        continue 'mismatch;
+                    }
+                    Some(_) => (), // matches existing choice for color in the ith position
+                    None => {
+                        // ossify the choice of color
+                        color = Some(c);
+                    }
+                }
+            }
+        }
+
+        return length as u64;
+    }
+
+    unreachable!()
 }
 
 #[cfg(test)]
