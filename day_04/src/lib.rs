@@ -34,6 +34,11 @@ pub fn part_1(input: &str) -> u64 {
     input.lines().map(|l| shortest_instruction(l.trim())).sum()
 }
 
+pub fn part_2(input: &str) -> u64 {
+    let concatenated = input.lines().map(|l| l.trim()).collect::<String>();
+    shortest_instruction(&concatenated)
+}
+
 #[cfg(test)]
 mod test {
     use crate::shortest_instruction;
@@ -45,6 +50,13 @@ mod test {
         assert_eq!(shortest_instruction("o??v???y"), 5);
         assert_eq!(shortest_instruction("??bg?v??"), 4);
         assert_eq!(shortest_instruction("??b?????"), 1);
+
+        assert_eq!(
+            shortest_instruction(
+                "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"
+            ),
+            16
+        );
     }
 
     #[test]
