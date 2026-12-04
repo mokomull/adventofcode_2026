@@ -41,7 +41,7 @@ pub fn part_2(input: &str) -> u64 {
 
 #[cfg(test)]
 mod test {
-    use crate::shortest_instruction;
+    use crate::{INPUT, part_1, part_2, shortest_instruction};
 
     #[test]
     fn examples() {
@@ -62,5 +62,11 @@ mod test {
     #[test]
     fn failure() {
         assert_eq!(shortest_instruction("gyg?r??o"), 8);
+    }
+
+    #[test]
+    fn input() {
+        assert_eq!(part_1(INPUT), 8142);
+        assert_eq!(part_2(INPUT), 1799);
     }
 }
