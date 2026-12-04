@@ -14,7 +14,7 @@ pub fn parse(input: &str) -> BTreeSet<(usize, usize)> {
         .collect()
 }
 
-pub fn part_1(map: BTreeSet<(usize, usize)>) -> u64 {
+pub fn part_1(map: &BTreeSet<(usize, usize)>) -> u64 {
     let size = map.iter().flat_map(|&(i, j)| [i, j]).max().unwrap();
 
     map.iter()
@@ -70,7 +70,7 @@ mod test {
     ",
         ] {
             let map = parse(map);
-            assert_eq!(part_1(map), 1);
+            assert_eq!(part_1(&map), 1);
         }
         for map in [
             "#..#
@@ -100,7 +100,7 @@ mod test {
 ",
         ] {
             let map = parse(map);
-            assert_eq!(part_1(map), 2);
+            assert_eq!(part_1(&map), 2);
         }
 
         {
@@ -112,7 +112,7 @@ mod test {
 #.#.#
 ",
             );
-            assert_eq!(part_1(map), 5);
+            assert_eq!(part_1(&map), 5);
         }
 
         {
@@ -124,7 +124,7 @@ mod test {
 #####
 ",
             );
-            assert_eq!(part_1(map), 30);
+            assert_eq!(part_1(&map), 30);
         }
     }
 }
