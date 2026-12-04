@@ -1,6 +1,6 @@
 use std::num::NonZeroU8;
 
-static INPUT: &str = include_str!("input.txt");
+pub static INPUT: &str = include_str!("input.txt");
 
 fn shortest_instruction(barcode: &str) -> u64 {
     'mismatch: for length in 1..barcode.len() {
@@ -28,6 +28,10 @@ fn shortest_instruction(barcode: &str) -> u64 {
     }
 
     unreachable!()
+}
+
+pub fn part_1(input: &str) -> u64 {
+    input.lines().map(|l| shortest_instruction(l.trim())).sum()
 }
 
 #[cfg(test)]

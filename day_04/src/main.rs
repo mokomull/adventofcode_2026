@@ -1,3 +1,5 @@
+use day_04::{INPUT, part_1};
+
 fn main() {
-    println!("Hello, world!");
+    dbg!(part_1(INPUT));
 }
