@@ -17,61 +17,62 @@ pub fn parse(input: &str) -> BTreeSet<(usize, usize)> {
 }
 
 pub fn part_1(map: &BTreeSet<(usize, usize)>) -> u64 {
-    let size = map.iter().flat_map(|&(i, j)| [i, j]).max().unwrap();
-
     map.iter()
-        .map(|&(i, j)| {
-            let mut count = 0;
-            for side_length in 1..=(size - std::cmp::max(i, j)) {
-                if [
-                    (i + side_length, j),
-                    (i, j + side_length),
-                    (i + side_length, j + side_length),
-                ]
-                .into_iter()
-                .all(|other_corner| map.contains(&other_corner))
-                {
-                    count += 1
-                }
-            }
-            count
+        .flat_map(|&(i, j)| {
+            map.iter()
+                .copied()
+                .filter(move |&(other_i, other_j)| -> bool {
+                    // the "second" corner is *always* directly below (i,j) so we don't double-count
+                    // squares, and do not tolerate rotation.
+                    if other_i <= i || other_j != j {
+                        return false;
+                    }
+
+                    check_for_square(map, (i, j), (other_i, other_j))
+                })
         })
-        .sum()
+        .count() as u64
 }
 
 pub fn part_2(map: &BTreeSet<(usize, usize)>) -> u64 {
-    let size = map.iter().flat_map(|&(i, j)| [i, j]).max().unwrap();
-
     map.iter()
-        .map(|&(i, j)| {
-            let mut count = 0;
-            for other_i in (i + 1)..=size {
-                for other_j in 0..=j {
+        .flat_map(|&(i, j)| {
+            map.iter()
+                .copied()
+                .filter(move |&(other_i, other_j)| -> bool {
                     // the "second" corner is *always* directly below or to the left of (i,j) so we
                     // don't double-count squares
-
-                    // let the coordinates overflow naturally; large integers near 2^64 will simply
-                    // not be in our map anyway because our map is not nearly that big.
-                    let di = other_i - i;
-                    // always going to be nonpositive.  one could flip the order of the arithmetic
-                    // but it's less confusing to think of di and dj in the same direction.
-                    let dj = other_j.wrapping_sub(j);
-
-                    if [
-                        (other_i, other_j),
-                        (i.wrapping_sub(dj), j + di),
-                        (other_i.wrapping_sub(dj), other_j + di),
-                    ]
-                    .into_iter()
-                    .all(|other_corner| map.contains(&other_corner))
-                    {
-                        count += 1
+                    if other_i <= i || other_j > j {
+                        return false;
                     }
-                }
-            }
-            count
+
+                    check_for_square(map, (i, j), (other_i, other_j))
+                })
         })
-        .sum()
+        .count() as u64
+}
+
+pub fn check_for_square(
+    map: &BTreeSet<(usize, usize)>,
+    corner_1: (usize, usize),
+    corner_2: (usize, usize),
+) -> bool {
+    let (i, j) = corner_1;
+    let (other_i, other_j) = corner_2;
+
+    // let the coordinates overflow naturally; large integers near 2^64 will simply not be in our
+    // map anyway because our map is not nearly that big.
+    let di = other_i - i;
+    // always going to be nonpositive.  one could flip the order of the arithmetic but it's less
+    // confusing to think of di and dj in the same direction.
+    let dj = other_j.wrapping_sub(j);
+
+    [
+        (i.wrapping_sub(dj), j + di),
+        (other_i.wrapping_sub(dj), other_j + di),
+    ]
+    .into_iter()
+    .all(|other_corner| map.contains(&other_corner))
 }
 
 #[cfg(test)]
